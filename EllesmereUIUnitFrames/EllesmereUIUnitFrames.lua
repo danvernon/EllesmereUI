@@ -522,7 +522,7 @@ local defaults = {
             boss = { point = "RIGHT", x = -326, y = 251 },
             playerCastbar = { point = "CENTER", x = 0, y = -250 },
             classPower = { point = "CENTER", x = 0, y = -220 },
-            party = { point = "TOPLEFT", x = 20, y = -40 },
+            party = { point = "TOPLEFT", x = 20, y = -200 },
         },
         bossSpacing = 60,
     }
