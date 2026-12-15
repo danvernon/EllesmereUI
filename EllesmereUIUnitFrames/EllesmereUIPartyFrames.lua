@@ -46,12 +46,8 @@ end
 
 local function UpdateRoleIcon(frame)
     local icon = frame._roleIcon
-    if not icon then return end
-
-    local db = ns.db
-    local settings = db and db.profile and db.profile.party
-    if not settings or settings.showRoleIcon == false then
-        icon:Hide()
+    if not icon or not frame._showRoleIcon then
+        if icon then icon:Hide() end
         return
     end
 
@@ -73,11 +69,8 @@ end
 ----------------------------------------------------------------------
 
 local function PartyAuraFilter(element, unit, data)
-    -- Prioritize debuffs the player can dispel
-    if data.isDebuff then
-        return true
-    end
-    return false
+    -- Show all debuffs; dispellable ones get highlighted in PostUpdateButton
+    return data.isDebuff
 end
 
 local function CreatePartyAuras(frame, settings)
@@ -88,7 +81,9 @@ local function CreatePartyAuras(frame, settings)
         debuffs:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 1, 1)
         debuffs.size = math.floor(settings.healthHeight * 0.5)
         debuffs.num = settings.maxDebuffs or 3
-        debuffs["growth-x"] = "RIGHT"
+        debuffs.initialAnchor = "BOTTOMLEFT"
+        debuffs.growthX = "RIGHT"
+        debuffs.growthY = "UP"
         debuffs.FilterAura = PartyAuraFilter
 
         debuffs.PostCreateButton = function(self, button)
@@ -102,11 +97,10 @@ local function CreatePartyAuras(frame, settings)
             end
         end
 
+        local highlightDispellable = settings.highlightDispellable
         debuffs.PostUpdateButton = function(self, button, unit, data)
             if button._dispelGlow then
-                local db = ns.db
-                local s = db and db.profile and db.profile.party
-                if s and s.highlightDispellable and data.isDebuff and data.dispelName then
+                if highlightDispellable and data.isDebuff and data.dispelName then
                     button._dispelGlow:SetColorTexture(0, 0.8, 1, 0.3)
                 else
                     button._dispelGlow:SetColorTexture(1, 1, 1, 0)
@@ -122,7 +116,9 @@ local function CreatePartyAuras(frame, settings)
         buffs:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -1, 1)
         buffs.size = math.floor(settings.healthHeight * 0.5)
         buffs.num = settings.maxBuffs or 0
-        buffs["growth-x"] = "LEFT"
+        buffs.initialAnchor = "BOTTOMRIGHT"
+        buffs.growthX = "LEFT"
+        buffs.growthY = "UP"
         buffs.PostCreateButton = function(self, button)
             button.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
         end
@@ -297,6 +293,7 @@ local function StylePartyFrame(frame, unit)
     -- Role icon (anchored to left of health bar, before name text)
     local roleIcon = CreateRoleIcon(frame, settings)
     roleIcon:SetPoint("LEFT", frame.Health, "LEFT", 4, 0)
+    frame._showRoleIcon = settings.showRoleIcon ~= false
 
     -- Auras
     CreatePartyAuras(frame, settings)
@@ -383,6 +380,10 @@ local function SpawnPartyHeader()
     -- Sort config
     local sortCfg = SORT_CONFIGS[settings.sortOrder or "role"] or SORT_CONFIGS.role
 
+    local frameW = settings.frameWidth or 160
+    local ppH = (settings.powerPosition ~= "none") and (settings.powerHeight or 4) or 0
+    local frameH = (settings.healthHeight or 36) + ppH
+
     -- Register style once — oUF stores styles in a local table (not oUF.styles),
     -- so we track registration ourselves to avoid "already registered" errors.
     if not ns._partyStyleRegistered then
@@ -401,7 +402,7 @@ local function SpawnPartyHeader()
         "oUF-initialConfigFunction", ([[
             self:SetWidth(%d)
             self:SetHeight(%d)
-        ]]):format(settings.frameWidth or 160, (settings.healthHeight or 36) + ((settings.powerPosition ~= "none") and (settings.powerHeight or 4) or 0)),
+        ]]):format(frameW, frameH),
     }
 
     -- Add sort attributes
@@ -424,7 +425,7 @@ local function SpawnPartyHeader()
     -- holds the saved position; the header attaches to it.
     if not partyAnchor then
         partyAnchor = CreateFrame("Frame", "EllesmereUIPartyAnchor", UIParent)
-        partyAnchor:SetSize(settings.frameWidth or 160, (settings.healthHeight or 36) + ((settings.powerPosition ~= "none") and (settings.powerHeight or 4) or 0))
+        partyAnchor:SetSize(frameW, frameH)
     end
     ns.ApplyFramePosition(partyAnchor, "party")
 
