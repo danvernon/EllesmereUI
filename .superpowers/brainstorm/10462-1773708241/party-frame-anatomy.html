@@ -1,0 +1,86 @@
+<h2>Party Frame Anatomy</h2>
+<p class="subtitle">Component layout for a single party member frame</p>
+
+<div class="mockup">
+  <div class="mockup-header">Single Party Frame — Full Components</div>
+  <div class="mockup-body" style="padding: 24px; background: #1a1a2e;">
+    <!-- Frame container -->
+    <div style="width: 200px; margin: 0 auto; border: 1px solid #444; background: #111; position: relative; font-family: monospace;">
+      <!-- Role icon + Name row -->
+      <div style="display: flex; align-items: center; position: absolute; top: 2px; left: 4px; z-index: 10; gap: 4px;">
+        <div style="width: 12px; height: 12px; background: #4a9; border-radius: 2px; font-size: 8px; text-align: center; line-height: 12px; color: #fff;">H</div>
+        <span style="color: #fff; font-size: 11px; text-shadow: 1px 1px 1px #000;">Ellesmere</span>
+      </div>
+      <!-- Health % -->
+      <div style="position: absolute; top: 2px; right: 4px; z-index: 10; color: #fff; font-size: 11px; text-shadow: 1px 1px 1px #000;">92%</div>
+
+      <!-- Portrait area (optional) -->
+      <div style="display: flex;">
+        <div style="width: 46px; height: 46px; background: #2a4a3a; border-right: 1px solid #444; display: flex; align-items: center; justify-content: center; color: #5a8; font-size: 9px;">Portrait</div>
+
+        <!-- Health + Power stack -->
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <!-- Health bar -->
+          <div style="height: 40px; background: linear-gradient(90deg, #1a7a4a 0%, #1a7a4a 92%, #333 92%); position: relative;">
+            <!-- Absorb overlay -->
+            <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 15%; background: rgba(255,255,255,0.15); border-left: 1px solid rgba(255,255,255,0.3);"></div>
+          </div>
+          <!-- Power bar -->
+          <div style="height: 6px; background: linear-gradient(90deg, #3355cc 0%, #3355cc 78%, #222 78%);"></div>
+        </div>
+      </div>
+
+      <!-- Castbar (below, optional) -->
+      <div style="height: 12px; background: linear-gradient(90deg, #0cd29f 0%, #0cd29f 45%, #222 45%); border-top: 1px solid #444; position: relative;">
+        <span style="position: absolute; left: 4px; top: -1px; color: #fff; font-size: 9px;">Regrowth</span>
+      </div>
+
+      <!-- Aura icons area -->
+      <div style="display: flex; gap: 2px; padding: 2px; background: rgba(0,0,0,0.3);">
+        <div style="width: 16px; height: 16px; background: #833; border: 1px solid #c44; border-radius: 2px; font-size: 7px; color: #fff; text-align: center; line-height: 16px;">D</div>
+        <div style="width: 16px; height: 16px; background: #338; border: 1px solid #44c; border-radius: 2px; font-size: 7px; color: #fff; text-align: center; line-height: 16px;">B</div>
+        <div style="width: 16px; height: 16px; background: #338; border: 1px solid #44c; border-radius: 2px; font-size: 7px; color: #fff; text-align: center; line-height: 16px;">B</div>
+      </div>
+    </div>
+
+    <!-- Labels -->
+    <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px; color: #aaa;">
+      <div><span style="color: #4a9;">■</span> Role Icon — tank/healer/dps</div>
+      <div><span style="color: #fff;">■</span> Name + Health text (oUF tags)</div>
+      <div><span style="color: #5a8;">■</span> Portrait — 2D/3D/class/none</div>
+      <div><span style="color: #1a7a4a;">■</span> Health bar (class colored)</div>
+      <div><span style="color: rgba(255,255,255,0.3);">■</span> Absorb shield overlay</div>
+      <div><span style="color: #3355cc;">■</span> Power bar (position modes)</div>
+      <div><span style="color: #0cd29f;">■</span> Castbar (toggleable)</div>
+      <div><span style="color: #c44;">■</span> Debuffs (dispel highlight) + <span style="color: #44c;">■</span> Buffs</div>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top: 24px;">Component Toggle Matrix</h3>
+<p class="subtitle">Every component is independently toggleable via settings</p>
+
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px;">
+  <thead>
+    <tr style="border-bottom: 2px solid #444;">
+      <th style="text-align: left; padding: 8px; color: #aaa;">Component</th>
+      <th style="text-align: left; padding: 8px; color: #aaa;">Config Keys</th>
+      <th style="text-align: left; padding: 8px; color: #aaa;">Reuses Builder</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Health Bar</td><td style="padding: 6px 8px; color: #888;">frameWidth, healthHeight</td><td style="padding: 6px 8px; color: #4a9;">CreateHealthBar ✓</td></tr>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Absorb Bar</td><td style="padding: 6px 8px; color: #888;">(auto with health)</td><td style="padding: 6px 8px; color: #4a9;">CreateAbsorbBar ✓</td></tr>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Power Bar</td><td style="padding: 6px 8px; color: #888;">powerPosition, powerHeight</td><td style="padding: 6px 8px; color: #4a9;">CreatePowerBar ✓</td></tr>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Portrait</td><td style="padding: 6px 8px; color: #888;">showPortrait, portraitMode</td><td style="padding: 6px 8px; color: #4a9;">CreatePortrait ✓</td></tr>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Castbar</td><td style="padding: 6px 8px; color: #888;">showCastbar</td><td style="padding: 6px 8px; color: #4a9;">CreateCastBar ✓</td></tr>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Name/Health Text</td><td style="padding: 6px 8px; color: #888;">leftTextContent, rightTextContent</td><td style="padding: 6px 8px; color: #4a9;">oUF Tag system ✓</td></tr>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Border</td><td style="padding: 6px 8px; color: #888;">borderSize, borderColor</td><td style="padding: 6px 8px; color: #4a9;">CreateUnifiedBorder ✓</td></tr>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Auras/Debuffs</td><td style="padding: 6px 8px; color: #888;">showDebuffs, maxDebuffs</td><td style="padding: 6px 8px; color: #e94;">New (party-specific) ✦</td></tr>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Role Icon</td><td style="padding: 6px 8px; color: #888;">showRoleIcon</td><td style="padding: 6px 8px; color: #e94;">New ✦</td></tr>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Range Fading</td><td style="padding: 6px 8px; color: #888;">enableRangeFade</td><td style="padding: 6px 8px; color: #4a9;">oUF Range element ✓</td></tr>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Threat Indicator</td><td style="padding: 6px 8px; color: #888;">showThreat</td><td style="padding: 6px 8px; color: #4a9;">oUF ThreatIndicator ✓</td></tr>
+    <tr style="border-bottom: 1px solid #333;"><td style="padding: 6px 8px;">Ready Check</td><td style="padding: 6px 8px; color: #888;">(always on)</td><td style="padding: 6px 8px; color: #4a9;">oUF ReadyCheckIndicator ✓</td></tr>
+    <tr><td style="padding: 6px 8px;">Leader/Assist</td><td style="padding: 6px 8px; color: #888;">(always on)</td><td style="padding: 6px 8px; color: #4a9;">oUF LeaderIndicator ✓</td></tr>
+  </tbody>
+</table>

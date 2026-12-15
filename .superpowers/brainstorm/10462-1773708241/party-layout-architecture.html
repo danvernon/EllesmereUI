@@ -1,0 +1,145 @@
+<h2>Party Layout Architecture</h2>
+<p class="subtitle">How party frames are spawned, laid out, and configured</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">Vertical Growth (default)</div>
+    <div class="mockup-body" style="padding: 20px; background: #1a1a2e;">
+      <div style="font-family: monospace; display: flex; flex-direction: column; gap: 1px; width: 160px; margin: 0 auto;">
+        <!-- Optional player slot -->
+        <div style="height: 32px; background: linear-gradient(90deg, #1a7a4a 92%, #333 92%); border: 1px solid #444; display: flex; align-items: center; padding: 0 6px; justify-content: space-between; position: relative;">
+          <span style="color: #fff; font-size: 10px; opacity: 0.5;">Player (optional)</span>
+          <span style="color: #fff; font-size: 9px; opacity: 0.5;">100%</span>
+          <div style="position: absolute; inset: 0; border: 1px dashed #0cd29f55;"></div>
+        </div>
+        <div style="height: 32px; background: linear-gradient(90deg, #1a7a4a 85%, #333 85%); border: 1px solid #444; display: flex; align-items: center; padding: 0 6px; justify-content: space-between;">
+          <span style="color: #fff; font-size: 10px;">Tankname</span>
+          <span style="color: #fff; font-size: 9px;">85%</span>
+        </div>
+        <div style="height: 32px; background: linear-gradient(90deg, #1a7a4a 72%, #333 72%); border: 1px solid #444; display: flex; align-items: center; padding: 0 6px; justify-content: space-between;">
+          <span style="color: #fff; font-size: 10px;">Healername</span>
+          <span style="color: #fff; font-size: 9px;">72%</span>
+        </div>
+        <div style="height: 32px; background: linear-gradient(90deg, #1a7a4a 94%, #333 94%); border: 1px solid #444; display: flex; align-items: center; padding: 0 6px; justify-content: space-between;">
+          <span style="color: #fff; font-size: 10px;">Dpsname</span>
+          <span style="color: #fff; font-size: 9px;">94%</span>
+        </div>
+        <div style="height: 32px; background: linear-gradient(90deg, #1a7a4a 60%, #333 60%); border: 1px solid #444; display: flex; align-items: center; padding: 0 6px; justify-content: space-between;">
+          <span style="color: #fff; font-size: 10px;">Dpsname2</span>
+          <span style="color: #fff; font-size: 9px;">60%</span>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 10px; color: #666; font-size: 10px;">
+        ← anchor point (draggable)<br>
+        grows ↓ top-to-bottom
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">Horizontal Growth</div>
+    <div class="mockup-body" style="padding: 20px; background: #1a1a2e;">
+      <div style="font-family: monospace; display: flex; flex-direction: row; gap: 1px; margin: 0 auto; justify-content: center;">
+        <div style="width: 70px; height: 90px; background: #222; border: 1px solid #444; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 4px; position: relative;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 20px; background: linear-gradient(0deg, #1a7a4a 85%, #333 85%);"></div>
+          <span style="color: #fff; font-size: 8px; position: relative; z-index: 1;">Tank</span>
+        </div>
+        <div style="width: 70px; height: 90px; background: #222; border: 1px solid #444; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 4px; position: relative;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 20px; background: linear-gradient(0deg, #1a7a4a 72%, #333 72%);"></div>
+          <span style="color: #fff; font-size: 8px; position: relative; z-index: 1;">Healer</span>
+        </div>
+        <div style="width: 70px; height: 90px; background: #222; border: 1px solid #444; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 4px; position: relative;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 20px; background: linear-gradient(0deg, #1a7a4a 94%, #333 94%);"></div>
+          <span style="color: #fff; font-size: 8px; position: relative; z-index: 1;">DPS</span>
+        </div>
+        <div style="width: 70px; height: 90px; background: #222; border: 1px solid #444; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 4px; position: relative;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 20px; background: linear-gradient(0deg, #1a7a4a 60%, #333 60%);"></div>
+          <span style="color: #fff; font-size: 8px; position: relative; z-index: 1;">DPS2</span>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 10px; color: #666; font-size: 10px;">
+        anchor point →<br>
+        grows → left-to-right
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top: 24px;">oUF:SpawnHeader Architecture</h3>
+
+<div class="mockup">
+  <div class="mockup-header">How the Header System Works</div>
+  <div class="mockup-body" style="padding: 20px; background: #0d1117; font-family: monospace; font-size: 12px; color: #c9d1d9;">
+    <pre style="margin: 0; line-height: 1.6; overflow-x: auto;">
+<span style="color: #7ee787;">-- 1. Register party style</span>
+oUF:RegisterStyle(<span style="color: #a5d6ff;">"EllesmereParty"</span>, StylePartyFrame)
+
+<span style="color: #7ee787;">-- 2. Spawn the header (creates child frames automatically)</span>
+oUF:SetActiveStyle(<span style="color: #a5d6ff;">"EllesmereParty"</span>)
+partyHeader = oUF:SpawnHeader(
+    <span style="color: #a5d6ff;">"EllesmereUIPartyHeader"</span>,
+    <span style="color: #ff7b72;">nil</span>,                          <span style="color: #7ee787;">-- template</span>
+    <span style="color: #a5d6ff;">"custom [@party1,exists] show;hide"</span>, <span style="color: #7ee787;">-- visibility</span>
+    <span style="color: #a5d6ff;">"showPlayer"</span>,     showPlayer,   <span style="color: #7ee787;">-- include player?</span>
+    <span style="color: #a5d6ff;">"showParty"</span>,      <span style="color: #ff7b72;">true</span>,
+    <span style="color: #a5d6ff;">"showSolo"</span>,       <span style="color: #ff7b72;">false</span>,
+    <span style="color: #a5d6ff;">"point"</span>,          growthPoint,  <span style="color: #7ee787;">-- "TOP" or "LEFT"</span>
+    <span style="color: #a5d6ff;">"xOffset"</span>,        xOff,         <span style="color: #7ee787;">-- spacing</span>
+    <span style="color: #a5d6ff;">"yOffset"</span>,        yOff,
+    <span style="color: #a5d6ff;">"groupBy"</span>,        <span style="color: #a5d6ff;">"ASSIGNEDROLE"</span>, <span style="color: #7ee787;">-- sort by role</span>
+    <span style="color: #a5d6ff;">"groupingOrder"</span>,  <span style="color: #a5d6ff;">"TANK,HEALER,DAMAGER"</span>
+)
+
+<span style="color: #7ee787;">-- 3. Position the header anchor (same system as other frames)</span>
+ApplyFramePosition(partyHeader, <span style="color: #a5d6ff;">"party"</span>)
+
+<span style="color: #7ee787;">-- 4. Blizzard handles the rest:</span>
+<span style="color: #7ee787;">--    - Creates child frames via StylePartyFrame callback</span>
+<span style="color: #7ee787;">--    - Shows/hides on group join/leave</span>
+<span style="color: #7ee787;">--    - Sorts by role automatically</span>
+<span style="color: #7ee787;">--    - Respects combat lockdown</span></pre>
+  </div>
+</div>
+
+<h3 style="margin-top: 24px;">Layout Settings</h3>
+
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px;">
+  <thead>
+    <tr style="border-bottom: 2px solid #444;">
+      <th style="text-align: left; padding: 8px; color: #aaa;">Setting</th>
+      <th style="text-align: left; padding: 8px; color: #aaa;">Options</th>
+      <th style="text-align: left; padding: 8px; color: #aaa;">Maps To</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom: 1px solid #333;">
+      <td style="padding: 6px 8px;">Growth Direction</td>
+      <td style="padding: 6px 8px; color: #888;">vertical (default), horizontal</td>
+      <td style="padding: 6px 8px; color: #a5d6ff;">Header "point" + xOffset/yOffset</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #333;">
+      <td style="padding: 6px 8px;">Sort Order</td>
+      <td style="padding: 6px 8px; color: #888;">role, group, alphabetical</td>
+      <td style="padding: 6px 8px; color: #a5d6ff;">Header "groupBy" + "groupingOrder"</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #333;">
+      <td style="padding: 6px 8px;">Spacing</td>
+      <td style="padding: 6px 8px; color: #888;">pixels between frames</td>
+      <td style="padding: 6px 8px; color: #a5d6ff;">Header xOffset/yOffset</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #333;">
+      <td style="padding: 6px 8px;">Show Player</td>
+      <td style="padding: 6px 8px; color: #888;">true/false</td>
+      <td style="padding: 6px 8px; color: #a5d6ff;">Header "showPlayer"</td>
+    </tr>
+    <tr>
+      <td style="padding: 6px 8px;">Position</td>
+      <td style="padding: 6px 8px; color: #888;">point, x, y (draggable)</td>
+      <td style="padding: 6px 8px; color: #a5d6ff;">ApplyFramePosition (existing)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="margin-top: 16px; padding: 12px; background: #1c2333; border-left: 3px solid #0cd29f; font-size: 12px; color: #aaa;">
+  <strong style="color: #0cd29f;">Raid-ready foundation:</strong> This same SpawnHeader pattern scales to raid by changing visibility to <code>"custom [@raid1,exists] show;hide"</code>, adding <code>"showRaid" = true</code>, and adjusting <code>"maxColumns"</code> / <code>"unitsPerColumn"</code>. No architectural changes needed.
+</div>
